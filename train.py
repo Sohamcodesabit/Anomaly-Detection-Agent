@@ -37,7 +37,7 @@ numerical_cols = [col for col in df_train.columns if col not in categorical_cols
 
 # Encode categorical features
 encoders = {}
-# 🔹 3. Encode categorical features (fit on combined data to avoid unseen labels)
+# Encode categorical features (fit on combined data to avoid unseen labels)
 encoders = {}
 for col in categorical_cols:
     le = LabelEncoder()
@@ -68,22 +68,22 @@ print("Preprocessing complete.")
 print("X_train shape:", X_train.shape)
 print("y_train distribution:\n", y_train.value_counts())
 
-
-
-# Step 1: Train the Isolation Forest model (unsupervised)
-print("🔄 Training Isolation Forest...")
+# Train the Isolation Forest model (unsupervised)
+print("Training Isolation Forest...")
 iso_forest = IsolationForest(n_estimators=100, contamination='auto', random_state=42)
 iso_forest.fit(X_train)
 
-# Step 2: Predict anomaly scores on test data
+# Predict anomaly scores on test data
 y_pred_test = iso_forest.predict(X_test)
 
-# Step 3: Convert predictions: -1 → anomaly (1), 1 → normal (0)
+# Convert predictions: -1 → anomaly (1), 1 → normal (0)
 y_pred_test = [1 if x == -1 else 0 for x in y_pred_test]
 
-# Step 4: Evaluation
-print("\n🧾 Confusion Matrix:")
+# Evaluation
+print("\n Confusion Matrix:")
 print(confusion_matrix(y_test, y_pred_test))
 
-print("\n📊 Classification Report:")
+print("\n Classification Report:")
 print(classification_report(y_test, y_pred_test, target_names=["Normal", "Anomaly"]))
+
+
