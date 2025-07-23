@@ -6,7 +6,7 @@ from sklearn.preprocessing import LabelEncoder, StandardScaler
 
 # Config flags
 USE_SAMPLE = True
-USE_SUPERVISED = False  # Set True to use Random Forest, False for Isolation Forest
+USE_SUPERVISED = True  # Set True to use Random Forest, False for Isolation Forest
 
 # Set paths based on the config
 if USE_SAMPLE:
