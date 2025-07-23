@@ -88,8 +88,9 @@ logging.info("y_train distribution:\n%s", y_train.value_counts())
 method = input("Choose learning method - 'unsupervised' (Isolation Forest) or 'supervised' (Random Forest): ").strip().lower()
 
 if method == "unsupervised":
-    contamination_ratio = y_train.sum() / len(y_train)  # real-world anomaly ratio
-    logging.info(f"Using contamination ratio: {contamination_ratio:.4f}")
+    contamination_ratio = min(y_train.sum() / len(y_train), 0.5)
+    logging.info(f"Using contamination ratio: {contamination:.4f}")
+
     
     logging.info("Training Isolation Forest with tuned parameters...")
     iso_forest = IsolationForest(
