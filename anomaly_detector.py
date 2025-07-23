@@ -88,18 +88,22 @@ logging.info("y_train distribution:\n%s", y_train.value_counts())
 method = input("Choose learning method - 'unsupervised' (Isolation Forest) or 'supervised' (Random Forest): ").strip().lower()
 
 if method == "unsupervised":
-    logging.info("Training Isolation Forest...")
+    contamination_ratio = y_train.sum() / len(y_train)  # real-world anomaly ratio
+    logging.info(f"Using contamination ratio: {contamination_ratio:.4f}")
+    
+    logging.info("Training Isolation Forest with tuned parameters...")
     iso_forest = IsolationForest(
-        n_estimators=200,
+        n_estimators=300,
         max_samples='auto',
-        contamination=0.3,
-        max_features=1.0,
-        random_state=42
+        contamination=contamination_ratio,
+        max_features=0.7,
+        random_state=42,
+        n_jobs=-1
     )
     iso_forest.fit(X_train)
     y_pred_test = iso_forest.predict(X_test)
     y_pred_test = [1 if x == -1 else 0 for x in y_pred_test]
-    save_evaluation_report("IsolationForest", y_test, y_pred_test)
+    save_evaluation_report("IsolationForest_Tuned", y_test, y_pred_test)
 
 elif method == "supervised":
     logging.info("Training Random Forest Classifier with class_weight='balanced'...")
