@@ -38,7 +38,7 @@ def save_evaluation_report(method_name, y_true, y_pred):
     logging.info(f"Evaluation report saved to {filename}")
 
 # --------------------- Config ---------------------
-USE_SAMPLE = True
+USE_SAMPLE = False
 
 if USE_SAMPLE:
     train_path = "sample_data/train_sample.csv"
