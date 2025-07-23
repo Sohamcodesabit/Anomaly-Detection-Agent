@@ -70,7 +70,13 @@ print("y_train distribution:\n", y_train.value_counts())
 
 # Train the Isolation Forest model (unsupervised)
 print("Training Isolation Forest...")
-iso_forest = IsolationForest(n_estimators=100, contamination='auto', random_state=42)
+iso_forest = IsolationForest(
+    n_estimators=200,
+    max_samples='auto',
+    contamination=0.3,  # Adjust based on expected anomaly rate
+    max_features=1.0,
+    random_state=42
+)
 iso_forest.fit(X_train)
 
 # Predict anomaly scores on test data
