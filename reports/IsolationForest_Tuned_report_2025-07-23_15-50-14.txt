@@ -1,0 +1,15 @@
+IsolationForest_Tuned Evaluation Report (2025-07-23_15-50-14)
+
+Confusion Matrix:
+[[17168 38832]
+ [54041 65300]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+      Normal       0.24      0.31      0.27     56000
+     Anomaly       0.63      0.55      0.58    119341
+
+    accuracy                           0.47    175341
+   macro avg       0.43      0.43      0.43    175341
+weighted avg       0.50      0.47      0.48    175341

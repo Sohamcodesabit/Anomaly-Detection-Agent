@@ -89,7 +89,7 @@ method = input("Choose learning method - 'unsupervised' (Isolation Forest) or 's
 
 if method == "unsupervised":
     contamination_ratio = min(y_train.sum() / len(y_train), 0.5)
-    logging.info(f"Using contamination ratio: {contamination:.4f}")
+    logging.info(f"Using contamination ratio: {contamination_ratio:.4f}")
 
     
     logging.info("Training Isolation Forest with tuned parameters...")
