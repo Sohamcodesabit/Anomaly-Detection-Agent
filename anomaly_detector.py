@@ -102,15 +102,17 @@ if method == "unsupervised":
     save_evaluation_report("IsolationForest", y_test, y_pred_test)
 
 elif method == "supervised":
-    logging.info("Training Random Forest Classifier...")
+    logging.info("Training Random Forest Classifier with class_weight='balanced'...")
     rf_clf = RandomForestClassifier(
         n_estimators=100,
         random_state=42,
-        n_jobs=-1
+        n_jobs=-1,
+        class_weight='balanced'  # <-- this handles class imbalance
     )
     rf_clf.fit(X_train, y_train)
     y_pred_test = rf_clf.predict(X_test)
-    save_evaluation_report("RandomForest", y_test, y_pred_test)
+    save_evaluation_report("RandomForest_Balanced", y_test, y_pred_test)
+
 
 else:
     raise ValueError("Invalid method. Please enter 'unsupervised' or 'supervised'.")
