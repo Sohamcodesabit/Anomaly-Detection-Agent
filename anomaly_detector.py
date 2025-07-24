@@ -5,6 +5,7 @@ from datetime import datetime
 from sklearn.ensemble import IsolationForest, RandomForestClassifier
 from sklearn.metrics import classification_report, confusion_matrix
 from sklearn.preprocessing import LabelEncoder, StandardScaler
+from visualization_utils import plot_confusion_matrix, plot_roc_curve
 
 # --------------------- Logging Setup ---------------------
 os.makedirs("logs", exist_ok=True)
@@ -54,6 +55,7 @@ logging.info(f"Loaded {'sample' if USE_SAMPLE else 'full'} dataset.")
 logging.info(f"Train shape: {train_df.shape}")
 logging.info(f"Test shape: {test_df.shape}")
 
+# --------------------- Preprocessing ---------------------
 df_train = train_df.copy()
 df_test = test_df.copy()
 drop_cols = ['attack_cat']
@@ -85,13 +87,13 @@ logging.info("Preprocessing complete.")
 logging.info(f"X_train shape: {X_train.shape}")
 logging.info("y_train distribution:\n%s", y_train.value_counts())
 
+# --------------------- Model Training ---------------------
 method = input("Choose learning method - 'unsupervised' (Isolation Forest) or 'supervised' (Random Forest): ").strip().lower()
 
 if method == "unsupervised":
     contamination_ratio = min(y_train.sum() / len(y_train), 0.5)
     logging.info(f"Using contamination ratio: {contamination_ratio:.4f}")
 
-    
     logging.info("Training Isolation Forest with tuned parameters...")
     iso_forest = IsolationForest(
         n_estimators=300,
@@ -104,7 +106,9 @@ if method == "unsupervised":
     iso_forest.fit(X_train)
     y_pred_test = iso_forest.predict(X_test)
     y_pred_test = [1 if x == -1 else 0 for x in y_pred_test]
+
     save_evaluation_report("IsolationForest_Tuned", y_test, y_pred_test)
+    plot_confusion_matrix(y_test, y_pred_test, method_name="IsolationForest")
 
 elif method == "supervised":
     logging.info("Training Random Forest Classifier with class_weight='balanced'...")
@@ -112,12 +116,14 @@ elif method == "supervised":
         n_estimators=100,
         random_state=42,
         n_jobs=-1,
-        class_weight='balanced'  # <-- this handles class imbalance
+        class_weight='balanced'
     )
     rf_clf.fit(X_train, y_train)
     y_pred_test = rf_clf.predict(X_test)
-    save_evaluation_report("RandomForest_Balanced", y_test, y_pred_test)
 
+    save_evaluation_report("RandomForest_Balanced", y_test, y_pred_test)
+    plot_confusion_matrix(y_test, y_pred_test, method_name="RandomForest")
+    plot_roc_curve(rf_clf, X_test, y_test, method_name="RandomForest")
 
 else:
     raise ValueError("Invalid method. Please enter 'unsupervised' or 'supervised'.")
