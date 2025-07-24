@@ -116,7 +116,10 @@ elif method == "supervised":
         n_estimators=100,
         random_state=42,
         n_jobs=-1,
-        class_weight='balanced'
+        class_weight='balanced',
+        max_depth=10,
+        min_samples_split=5,
+        min_samples_leaf=1
     )
     rf_clf.fit(X_train, y_train)
     y_pred_test = rf_clf.predict(X_test)
