@@ -1,0 +1,4 @@
+Best Isolation Forest Hyperparameters:
+max_features: 0.5
+max_samples: auto
+n_estimators: 200
