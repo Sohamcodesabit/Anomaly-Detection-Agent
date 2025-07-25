@@ -6,6 +6,8 @@ from sklearn.ensemble import IsolationForest, RandomForestClassifier
 from sklearn.metrics import classification_report, confusion_matrix
 from sklearn.preprocessing import LabelEncoder, StandardScaler
 from visualization_utils import plot_confusion_matrix, plot_roc_curve
+import glob
+import ast
 
 # --------------------- Logging Setup ---------------------
 os.makedirs("logs", exist_ok=True)
@@ -37,6 +39,17 @@ def save_evaluation_report(method_name, y_true, y_pred):
         f.write(report)
 
     logging.info(f"Evaluation report saved to {filename}")
+
+# --------------------- Save Best Parameters ---------------------
+def save_best_parameters(model_name, params):
+    timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+    filename = f"tuned_models/{model_name}_params_{timestamp}.txt"
+    os.makedirs("tuned_models", exist_ok=True)
+    with open(filename, 'w') as f:
+        f.write(f"Best parameters for {model_name} ({timestamp}):\n")
+        for key, value in params.items():
+            f.write(f"{key}: {value}\n")
+    logging.info(f"Saved best parameters to {filename}")
 
 # --------------------- Config ---------------------
 USE_SAMPLE = False
@@ -108,6 +121,7 @@ if method == "unsupervised":
     y_pred_test = [1 if x == -1 else 0 for x in y_pred_test]
 
     save_evaluation_report("IsolationForest_Tuned", y_test, y_pred_test)
+    save_best_parameters("IsolationForest_Tuned", iso_forest.get_params())
     plot_confusion_matrix(y_test, y_pred_test, method_name="IsolationForest")
 
 elif method == "supervised":
@@ -125,6 +139,7 @@ elif method == "supervised":
     y_pred_test = rf_clf.predict(X_test)
 
     save_evaluation_report("RandomForest_Balanced", y_test, y_pred_test)
+    save_best_parameters("RandomForest_Balanced", rf_clf.get_params())
     plot_confusion_matrix(y_test, y_pred_test, method_name="RandomForest")
     plot_roc_curve(rf_clf, X_test, y_test, method_name="RandomForest")
 
