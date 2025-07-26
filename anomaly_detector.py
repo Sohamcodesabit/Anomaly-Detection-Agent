@@ -8,7 +8,7 @@ from sklearn.preprocessing import LabelEncoder, StandardScaler
 from visualization_utils import plot_confusion_matrix, plot_roc_curve
 import glob
 import ast
-
+from joblib import dump
 # --------------------- Logging Setup ---------------------
 os.makedirs("logs", exist_ok=True)
 log_filename = datetime.now().strftime("logs/app_%Y-%m-%d_%H-%M-%S.log")
@@ -136,6 +136,11 @@ elif method == "supervised":
         min_samples_leaf=1
     )
     rf_clf.fit(X_train, y_train)
+    os.makedirs("models/tuned_models", exist_ok=True)
+    model_save_path = "models/tuned_models/random_forest_tuned.joblib"
+    dump(rf_clf, model_save_path)
+    logging.info(f"Tuned Random Forest model saved to {model_save_path}")
+
     y_pred_test = rf_clf.predict(X_test)
 
     save_evaluation_report("RandomForest_Balanced", y_test, y_pred_test)
