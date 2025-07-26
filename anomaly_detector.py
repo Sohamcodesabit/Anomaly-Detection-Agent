@@ -43,8 +43,8 @@ def save_evaluation_report(method_name, y_true, y_pred):
 # --------------------- Save Best Parameters ---------------------
 def save_best_parameters(model_name, params):
     timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
-    filename = f"tuned_models/{model_name}_params_{timestamp}.txt"
-    os.makedirs("tuned_models", exist_ok=True)
+    filename = f"saved_models/{model_name}_params_{timestamp}.txt"
+    os.makedirs("saved_models", exist_ok=True)
     with open(filename, 'w') as f:
         f.write(f"Best parameters for {model_name} ({timestamp}):\n")
         for key, value in params.items():
@@ -136,8 +136,8 @@ elif method == "supervised":
         min_samples_leaf=1
     )
     rf_clf.fit(X_train, y_train)
-    os.makedirs("models/tuned_models", exist_ok=True)
-    model_save_path = "models/tuned_models/random_forest_tuned.joblib"
+    os.makedirs("models/saved_models", exist_ok=True)
+    model_save_path = "models/saved_models/random_forest_tuned.joblib"
     dump(rf_clf, model_save_path)
     logging.info(f"Tuned Random Forest model saved to {model_save_path}")
 
