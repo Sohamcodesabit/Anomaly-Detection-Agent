@@ -43,8 +43,8 @@ def save_evaluation_report(method_name, y_true, y_pred):
 # --------------------- Save Best Parameters ---------------------
 def save_best_parameters(model_name, params):
     timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
-    filename = f"saved_models/{model_name}_params_{timestamp}.txt"
-    os.makedirs("saved_models", exist_ok=True)
+    filename = f"tuned_models/{model_name}_params_{timestamp}.txt"
+    os.makedirs("tuned_models", exist_ok=True)
     with open(filename, 'w') as f:
         f.write(f"Best parameters for {model_name} ({timestamp}):\n")
         for key, value in params.items():

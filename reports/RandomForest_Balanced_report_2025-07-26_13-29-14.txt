@@ -1,0 +1,15 @@
+RandomForest_Balanced Evaluation Report (2025-07-26_13-29-14)
+
+Confusion Matrix:
+[[ 53058   2942]
+ [102121  17220]]
+
+Classification Report:
+              precision    recall  f1-score   support
+
+      Normal       0.34      0.95      0.50     56000
+     Anomaly       0.85      0.14      0.25    119341
+
+    accuracy                           0.40    175341
+   macro avg       0.60      0.55      0.37    175341
+weighted avg       0.69      0.40      0.33    175341
